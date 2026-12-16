@@ -20,7 +20,7 @@ Az Agent Studio felületén az **Open** gombra kattintva azonban a következő h
 
 A Google dokumentációja alapján a Public Preview verzióban a hozzáférés kezelése korlátozott. A probléma megoldásához ezért a Cloud Shellen keresztüli helyi proxy használatát választottam.
 
-A cél az volt, hogy az alkalmazás továbbra se legyen nyilvánosan elérhető, de a saját Google-fiókommal használni tudjam.
+A cél az volt, hogy az alkalmazás továbbra se legyen nyilvánosan elérhető, de a saját Google fiókommal használni tudjam.
 
 **Hivatalos forrás:** [Deploy a prompt as a web application – Google Cloud](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/deploy-vais-prompt)
 
