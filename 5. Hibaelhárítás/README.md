@@ -66,7 +66,6 @@ gcloud run services update "${SERVICE_NAME}" \
   --project="${PROJECT_ID}" \
   --no-iap
 ```
-![Uploading Képernyőfotó 2026-12-14 - 16.54.20.png…]()
 
 <img width="951" height="134" alt="Képernyőfotó 2026-12-14 - 16 53 13" src="https://github.com/user-attachments/assets/02314a24-3a67-4231-8baa-4db33a632cd8" />
 
@@ -90,13 +89,14 @@ gcloud run services proxy "${SERVICE_NAME}" \
   --project="${PROJECT_ID}"
 ```
 
+<img width="1049" height="80" alt="Képernyőfotó 2026-12-14 - 16 54 20" src="https://github.com/user-attachments/assets/b54651fd-7345-4c0a-af33-203bdac8739f" />
+
 Az első parancs kikapcsolja a Cloud Run szolgáltatáson közvetlenül beállított IAP-védelmet. A második parancs a saját Google-fiókomnak ad Cloud Run Invoker jogosultságot.
 
 Fontos, hogy az IAP kikapcsolása nem jelenti automatikusan a szolgáltatás nyilvánossá tételét. A hozzáférést továbbra is az IAM jogosultságok szabályozzák. Ellenőrizni kell, hogy a szolgáltatáshoz nincs-e `allUsers` számára hozzáférés engedélyezve.
 
-*Ide kerül a három sikeresen lefuttatott parancs képernyőképe.*
 
-## 5. A proxy működésének ellenőrzése
+## 4. A proxy működésének ellenőrzése
 
 A harmadik parancs elindítása után a Cloud Shellben a következőhöz hasonló üzenet jelenik meg:
 
@@ -108,17 +108,17 @@ Ez azt jelenti, hogy a helyi proxy elindult, és továbbítja a kéréseket a Cl
 
 A terminált ebben az állapotban nyitva kell hagyni, mert a proxy csak addig működik, amíg a parancs fut.
 
-*Ide kerül a Cloud Shellben megjelenő proxyüzenet képernyőképe.*
-
-## 6. Web Preview megnyitása
+## 5. Web Preview megnyitása
 
 A következő lépésben a Cloud Shell böngészős előnézetét használtam.
 
-1. A Cloud Shell eszköztárában kattints a **Web Preview** ikonra.
-2. Válaszd a **Preview on port 8080** lehetőséget.
+1. A Cloud Shell eszköztárában kattintottam a **Web Preview** ikonra.
+2. A **Preview on port 8080** lehetőséget választottam.
 3. Megnyílik egy új böngészőlap a helyi proxyhoz tartozó címmel.
 
-A cím például így nézhet ki:
+<img width="388" height="116" alt="Képernyőfotó 2026-12-14 - 16 54 48" src="https://github.com/user-attachments/assets/282302df-94cf-424c-8814-9f640513af4c" />
+
+A cím így nézett ki:
 
 ```text
 https://8080-cs-....cloudshell.dev/?authuser=0
@@ -132,40 +132,17 @@ Ezután a Manage web app ablakban található **Secret Key** értékét kell hoz
 https://8080-cs-....cloudshell.dev/?key=SECRET_KEY
 ```
 
-A Secret Key személyes hozzáférési adat, ezért nem szabad megosztani vagy nyilvánosan feltölteni a GitHub-repozitóriumba.
+A Secret Key személyes hozzáférési adat, ezért nem osztom meg nyilvánosan a GitHub-repozitóriumba.
 
-*Ide kerül a Web Preview megnyitásának és a böngészőcímsor beállításának képernyőképe.*
 
-## 7. Az alkalmazás tesztelése
+## 6. Az alkalmazás tesztelése
 
 A megfelelő URL megnyitása után elérhetővé vált a korábban létrehozott borászati alkalmazás.
 
-A teszteléshez a szőlőfajta nevét adtam meg:
+<img width="1363" height="795" alt="Képernyőfotó 2026-12-14 - 16 56 03" src="https://github.com/user-attachments/assets/ace25933-5baf-4271-a03c-5c2b6785d2ed" />
 
-**Kadarka**
+A Cloud Shell proxy és a Web Preview használatával sikerült megnyitni a webalkalmazást. Az oldal betöltődött, és a felhasználói felület is megjelent.
 
-Ezután a **Submit** gombra kattintottam.
+A tesztelés során azonban kiderült, hogy az alkalmazás elemzési funkciója nem működik megfelelően. Csak a korábban lefuttatott szőlőfajta elemzése jelent meg de más szőlő nevének megadása után az elemzés nem futott le, így a várt szakmai leírás sem jelent meg.
 
-Az alkalmazás elkészítette a szőlőfajta rövid szakmai bemutatását, amely tartalmazta az eredetét, termesztési jellemzőit, valamint a szőlő és a belőle készült bor tulajdonságait és aroma- és ízjegyeit.
-
-*Ide kerül a működő alkalmazás és a Kadarka elemzésének képernyőképe.*
-
-## 8. A folyamat lezárása
-
-A tesztelés befejezése után a Cloud Shellben a `Ctrl+C` billentyűkombinációval leállítottam a proxy futását.
-
-A nem használt Cloud Run szolgáltatást szükség esetén törölni lehet, de előtte ellenőrizni kell, hogy valóban nincs már rá szükség.
-
-A Google Cloud költségeinek ellenőrzéséhez a **Billing → Reports → Live costs by SKU** menüpontot használtam.
-
-## 9. Összegzés
-
-A közvetlen Cloud Run URL megnyitásakor jelentkező jogosultsági hibát a helyi Cloud Shell proxy használatával sikerült megkerülni.
-
-A megoldás során módosítottam a Cloud Run szolgáltatás IAP-beállítását, hozzáadtam a saját Google-fiókomhoz a szükséges Invoker jogosultságot, majd elindítottam a helyi proxyt.
-
-A Web Preview és a Secret Key használatával sikerült megnyitni és tesztelni a Gemini-alapú webalkalmazást.
-
-A feladat során megismertem a Cloud Run hozzáférés-kezelését, az IAM jogosultságok beállítását, valamint a Cloud Shell proxy használatát.
-
-**Fontos:** Ez a megoldás a Cloud Run IAM-alapú hozzáférésére épül, nem az eredeti IAP-védelem fenntartására. A két hozzáférési mód nem azonos.
+Ez azt mutatta, hogy a webalkalmazás elérése önmagában még nem jelenti azt, hogy a Gemini modell meghívása is megfelelően működik.
