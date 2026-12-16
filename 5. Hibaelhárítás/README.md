@@ -93,7 +93,7 @@ gcloud run services proxy "${SERVICE_NAME}" \
 
 Az első parancs kikapcsolja a Cloud Run szolgáltatáson közvetlenül beállított IAP-védelmet. A második parancs a saját Google-fiókomnak ad Cloud Run Invoker jogosultságot.
 
-Fontos, hogy az IAP kikapcsolása nem jelenti automatikusan a szolgáltatás nyilvánossá tételét. A hozzáférést továbbra is az IAM jogosultságok szabályozzák. Ellenőrizni kell, hogy a szolgáltatáshoz nincs-e `allUsers` számára hozzáférés engedélyezve.
+Fontos, hogy az IAP kikapcsolása nem jelenti automatikusan a szolgáltatás nyilvánossá tételét. A hozzáférést továbbra is az IAM jogosultságok szabályozzák. 
 
 
 ## 4. A proxy működésének ellenőrzése
