@@ -48,7 +48,6 @@ A következő lépésben a Google Cloud Console felületén megnyitottam a Cloud
 
 A Cloud Shellben először megadtam a saját projekt és a webalkalmazás adatait.
 
-A következő változókat a saját Google Cloud projekted adataival kell kitölteni:
 
 ```bash
 REGION="europe-west4"
@@ -56,15 +55,6 @@ PROJECT_ID="SAJAT_PROJEKT_ID"
 EMAIL="SAJAT_GOOGLE_FIÓK_EMAIL"
 SERVICE_NAME="CLOUD_RUN_SZOLGALTATAS_NEVE"
 ```
-
-Az adatokat a Google Cloud Console, illetve a Manage web app ablak alapján lehet megadni.
-
-| Változó | Jelentése |
-|---|---|
-| `REGION` | A telepítéskor választott régió |
-| `PROJECT_ID` | A Google Cloud projekt azonosítója |
-| `EMAIL` | A használt Google-fiók e-mail-címe |
-| `SERVICE_NAME` | A Cloud Run szolgáltatás neve |
 
 Ezután a következő parancsokat futtattam le egymás után.
 
