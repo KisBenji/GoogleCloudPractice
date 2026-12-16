@@ -35,7 +35,7 @@ A Google Cloud AI eszközeivel nem csak kész modelleket lehet használni, hanem
 
 [4. Gemini webalkalmazás telepítése Cloud Runra](<4. Gemini webalkalmazás telepítése Cloud Runra/README.md>)
 
-[5. Hibaelhárítás](<4. Gemini webalkalmazás telepítése Cloud Runra/README.md>)
+[5. Hibaelhárítás](<5. Hibaelhárítás/README.md>)
 
 ## Hivatkozások
 
