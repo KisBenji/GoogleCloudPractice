@@ -40,22 +40,11 @@ A közvetlen megnyitáskor a **You don't have access** hiba jelenhet meg.
 
 Ennek oka, hogy a projekt Owner szerepköre önmagában nem biztosít hozzáférést az IAP által védett webalkalmazáshoz.
 
-## 3. Cloud Shell megnyitása
+## 3. Cloud Shell megnyitása és Cloud Run jogosultságok beállítása
 
 A következő lépésben a Google Cloud Console felületén megnyitottam a Cloud Shellt.
 
-<img width="410" height="367" alt="Képernyőfotó 2026-12-14 - 16 41 53" src="https://github.com/user-attachments/assets/93f31ed6-c1e9-40f8-b8de-58f3d353b39b" />
-
-1. Lépj vissza az Agent Studio **Manage web app** ablakához.
-2. A webalkalmazás sorának végén kattints a három pontra (**⋮**).
-3. Válaszd a **Set up local access via Cloud Shell** lehetőséget.
-4. A Cloud Shell megnyílik.
-
-A Google leírása szerint a rendszer automatikusan átadja a szükséges parancsot a terminálnak. Nálam ez nem történt meg, ezért a hozzáférést manuálisan állítottam be.
-
-*Ide kerül a Set up local access via Cloud Shell menüpont képernyőképe.*
-
-## 4. A Cloud Run jogosultságok beállítása
+<img width="253" height="114" alt="Képernyőfotó 2026-12-14 - 16 48 39" src="https://github.com/user-attachments/assets/1f1c317b-d7d0-401f-84d3-67db020b456d" />
 
 A Cloud Shellben először megadtam a saját projekt és a webalkalmazás adatait.
 
@@ -87,6 +76,9 @@ gcloud run services update "${SERVICE_NAME}" \
   --project="${PROJECT_ID}" \
   --no-iap
 ```
+![Uploading Képernyőfotó 2026-12-14 - 16.54.20.png…]()
+
+<img width="951" height="134" alt="Képernyőfotó 2026-12-14 - 16 53 13" src="https://github.com/user-attachments/assets/02314a24-3a67-4231-8baa-4db33a632cd8" />
 
 **2. Cloud Run Invoker jogosultság hozzáadása**
 
@@ -97,6 +89,8 @@ gcloud run services add-iam-policy-binding "${SERVICE_NAME}" \
   --member="user:${EMAIL}" \
   --role="roles/run.invoker"
 ```
+<img width="1095" height="198" alt="Képernyőfotó 2026-12-14 - 16 53 52" src="https://github.com/user-attachments/assets/0097d8ff-e68c-4b38-b7f0-26df55f8b7a6" />
+
 
 **3. Helyi proxy elindítása**
 
