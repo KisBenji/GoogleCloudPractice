@@ -132,7 +132,7 @@ Ezután a Manage web app ablakban található **Secret Key** értékét kell hoz
 https://8080-cs-....cloudshell.dev/?key=SECRET_KEY
 ```
 
-A Secret Key személyes hozzáférési adat, ezért nem osztom meg nyilvánosan a GitHub-repozitóriumba.
+A Secret Key személyes hozzáférési adat, ezért nem osztom meg nyilvánosan a GitHub repozitóriumba.
 
 
 ## 6. Az alkalmazás tesztelése
