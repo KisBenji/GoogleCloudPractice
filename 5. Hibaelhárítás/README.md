@@ -40,11 +40,11 @@ A közvetlen megnyitáskor a **You don't have access** hiba jelenhet meg.
 
 Ennek oka, hogy a projekt Owner szerepköre önmagában nem biztosít hozzáférést az IAP által védett webalkalmazáshoz.
 
-*Ide kerül az Open gomb és a You don't have access hiba képernyőképe.*
-
 ## 3. Cloud Shell megnyitása
 
 A következő lépésben a Google Cloud Console felületén megnyitottam a Cloud Shellt.
+
+<img width="410" height="367" alt="Képernyőfotó 2026-12-14 - 16 41 53" src="https://github.com/user-attachments/assets/93f31ed6-c1e9-40f8-b8de-58f3d353b39b" />
 
 1. Lépj vissza az Agent Studio **Manage web app** ablakához.
 2. A webalkalmazás sorának végén kattints a három pontra (**⋮**).
