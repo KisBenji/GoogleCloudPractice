@@ -18,14 +18,6 @@ Az Agent Studio felületén az **Open** gombra kattintva azonban a következő h
 
 <img width="708" height="596" alt="Képernyőfotó 2026-12-14 - 16 48 11" src="https://github.com/user-attachments/assets/7864bb14-39a6-4ad1-86bf-c97b1b834e73" />
 
-
-A Cloud Run naplójában is jogosultsági hiba szerepelt:
-
-```text
-The request was not authenticated.
-The IAM principal lacks {run.routes.invoke} permission.
-```
-
 A Google dokumentációja alapján a Public Preview verzióban a hozzáférés kezelése korlátozott. A probléma megoldásához ezért a Cloud Shellen keresztüli helyi proxy használatát választottam.
 
 A cél az volt, hogy az alkalmazás továbbra se legyen nyilvánosan elérhető, de a saját Google-fiókommal használni tudjam.
@@ -34,11 +26,15 @@ A cél az volt, hogy az alkalmazás továbbra se legyen nyilvánosan elérhető,
 
 ## 2. A webalkalmazás megnyitásának ellenőrzése
 
-1. Nyisd meg az Agent Studio felületét.
-2. Válaszd ki a korábban létrehozott promptot.
-3. Menj a **Deploy → Cloud Run → Manage app** menüpontra.
-4. A **Manage web app** ablakban kattints az **Open** gombra.
-5. Jelentkezz be azzal a Google-fiókkal, amellyel a Google Cloud projektet használod.
+Létrehoztam és mentettem a korábbi promptot:
+
+<img width="550" height="451" alt="Képernyőfotó 2026-12-14 - 16 35 49" src="https://github.com/user-attachments/assets/61a16e0e-85c1-4c0f-8c1c-fed28d18c17e" />
+
+Ezután az App builder felületén elindítottam az applikáció konfigurálását és a mentett prompt hozzárendelését:
+
+<img width="1116" height="607" alt="Képernyőfotó 2026-12-14 - 16 39 01" src="https://github.com/user-attachments/assets/a4a1329f-77f6-4c7c-9889-3cc50c3deadd" />
+
+<img width="1135" height="714" alt="Képernyőfotó 2026-12-14 - 16 41 19" src="https://github.com/user-attachments/assets/679a1743-f264-4471-aebe-e499ce1db010" />
 
 A közvetlen megnyitáskor a **You don't have access** hiba jelenhet meg.
 
